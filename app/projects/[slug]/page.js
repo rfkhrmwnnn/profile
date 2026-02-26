@@ -9,7 +9,7 @@ const projectDetails = {
     title: "E-Commerce Modern",
     desc: "Platform e-commerce dengan desain modern, integrasi pembayaran, dan dashboard admin.",
     tech: ["Next.js", "Tailwind", "Tripay API", "MongoDB"],
-    link: "https://e-commerce.rfkhrmwn.com",
+    link: "https://shop.rfkhrmwn.com",
     previewType: "website"
   },
   "bot-wa": {
