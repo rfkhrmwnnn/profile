@@ -14,7 +14,7 @@ export default function About() {
         {/* Foto Profil */}
         <div className="flex-shrink-0 relative w-48 h-48 md:w-64 md:h-64">
           <Image
-            src="https://files.catbox.moe/bw54gb.jpg"
+            src="https://cdn.crypty.workers.dev/file/BQACAgUAAxkDAAIMJmmoy3kmtRrWhp5T17oSeK5oBMLFAAJvFwACVM9IVQuLXOOKpbUYOgQ"
             alt="Foto Profil Rifki Hermawan"
             width={256}
             height={256}
