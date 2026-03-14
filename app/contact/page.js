@@ -3,6 +3,12 @@
 import { useState } from "react";
 import FadeInSection from "../../components/FadeInSection";
 
+const channels = [
+  { label: "Email", value: "rifki.dev@mail.com" },
+  { label: "WhatsApp", value: "+62 812 0000 0000" },
+  { label: "Domisili", value: "Indonesia" },
+];
+
 export default function Contact() {
   const [status, setStatus] = useState("");
 
@@ -27,60 +33,73 @@ export default function Contact() {
 
   return (
     <FadeInSection>
-      <section className="max-w-2xl mx-auto text-center space-y-6">
-        <h1 className="text-4xl font-bold text-primary dark:text-blue-400 mb-4">
-          Hubungi Saya
-        </h1>
-        <p className="text-gray-600 dark:text-gray-300">
-          Ada proyek menarik atau ingin berkolaborasi? Kirim pesan melalui formulir di bawah ini.
-        </p>
+      <section className="pt-32 pb-20 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-8">
+          <div className="glass-premium rounded-3xl p-6 sm:p-8 border border-white/10">
+            <span className="inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs sm:text-sm uppercase tracking-wider text-primary-light">
+              Contact
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mt-4">Mari bangun produk digital yang modern dan impactful.</h1>
+            <p className="text-gray-300 mt-4">
+              Punya project, redesign aplikasi, atau butuh partner pengembangan? Isi form di samping, saya akan balas secepatnya.
+            </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4 text-left mt-8">
-          <div>
-            <label className="block text-sm font-medium mb-1">Nama</label>
-            <input
-              type="text"
-              name="name"
-              required
-              className="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary"
-            />
+            <div className="mt-8 space-y-3">
+              {channels.map((item) => (
+                <div key={item.label} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                  <p className="text-xs uppercase tracking-wide text-gray-500">{item.label}</p>
+                  <p className="text-white text-sm sm:text-base">{item.value}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
-            <input
-              type="email"
-              name="email"
-              required
-              className="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary"
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="glass-premium rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
+            <div>
+              <label className="block text-sm font-medium mb-2 text-gray-200">Nama Lengkap</label>
+              <input
+                type="text"
+                name="name"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                placeholder="Contoh: Rifki Hermawan"
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">Pesan</label>
-            <textarea
-              name="message"
-              rows="5"
-              required
-              className="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary"
-            ></textarea>
-          </div>
+            <div>
+              <label className="block text-sm font-medium mb-2 text-gray-200">Email</label>
+              <input
+                type="email"
+                name="email"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                placeholder="nama@email.com"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={status === "loading"}
-            className="bg-primary text-white px-6 py-3 rounded-lg hover:bg-accent transition"
-          >
-            {status === "loading" ? "Mengirim..." : "Kirim Pesan"}
-          </button>
+            <div>
+              <label className="block text-sm font-medium mb-2 text-gray-200">Pesan</label>
+              <textarea
+                name="message"
+                rows="6"
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                placeholder="Ceritakan kebutuhan project Anda..."
+              ></textarea>
+            </div>
 
-          {status === "success" && (
-            <p className="text-green-600 mt-4">✅ Pesan berhasil dikirim!</p>
-          )}
-          {status === "error" && (
-            <p className="text-red-600 mt-4">❌ Terjadi kesalahan, coba lagi nanti.</p>
-          )}
-        </form>
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              className="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg shadow-primary/20 hover:brightness-110 transition disabled:opacity-70"
+            >
+              {status === "loading" ? "Mengirim..." : "Kirim Pesan"}
+            </button>
+
+            {status === "success" && <p className="text-green-400 mt-2">✅ Pesan berhasil dikirim.</p>}
+            {status === "error" && <p className="text-red-400 mt-2">❌ Gagal mengirim pesan, silakan coba lagi.</p>}
+          </form>
+        </div>
       </section>
     </FadeInSection>
   );
