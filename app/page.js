@@ -10,11 +10,9 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className="space-y-24">
-      {/* Hero Section Parallax */}
+    <main className="space-y-4 sm:space-y-8 pb-8 sm:pb-12">
       <HeroSection />
 
-      {/* Testimoni & Skills */}
       <FadeInSection>
         <Testimonials />
       </FadeInSection>

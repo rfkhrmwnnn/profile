@@ -21,35 +21,29 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-24 px-6 max-w-6xl mx-auto relative z-10">
-      <h2 className="text-3xl md:text-5xl font-bold text-center mb-16 text-white">
-        What Client Says
-      </h2>
-      <div className="grid md:grid-cols-3 gap-8">
-        {testimonials.map((t, i) => (
+    <section className="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto relative z-10">
+      <div className="text-center mb-10 sm:mb-14">
+        <h2 className="text-3xl md:text-5xl font-bold text-white">Kepercayaan dari Klien</h2>
+        <p className="text-gray-400 mt-3 max-w-2xl mx-auto">
+          Hasil kerja yang fokus pada kualitas teknis, desain profesional, dan pengalaman pengguna yang nyaman di semua device.
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+        {testimonials.map((t) => (
           <div
-            key={i}
-            className="glass-premium p-8 rounded-3xl flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500 border border-white/5 hover:border-white/10"
+            key={t.name}
+            className="glass-premium p-6 rounded-3xl flex flex-col group hover:-translate-y-1.5 transition-transform duration-500 border border-white/10"
           >
-            <div className="relative mb-6">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
-              <img 
-                src={t.avatar} 
-                alt={t.name} 
-                className="relative w-20 h-20 rounded-full border-2 border-white/20 object-cover shadow-lg" 
-              />
+            <div className="flex items-center gap-4 mb-4">
+              <img src={t.avatar} alt={t.name} className="w-14 h-14 rounded-2xl border border-white/20 object-cover" />
+              <div>
+                <h4 className="font-bold text-white group-hover:text-primary-light transition-colors">{t.name}</h4>
+                <p className="text-xs sm:text-sm text-gray-500">{t.role}</p>
+              </div>
             </div>
-            
-            <p className="text-gray-300 italic mb-6 leading-relaxed relative">
-              <span className="text-4xl text-primary/20 absolute -top-4 -left-2 font-serif">"</span>
-              {t.quote}
-              <span className="text-4xl text-primary/20 absolute -bottom-8 -right-2 font-serif">"</span>
-            </p>
-            
-            <div className="mt-auto">
-              <h4 className="font-bold text-lg text-white group-hover:text-primary-light transition-colors">{t.name}</h4>
-              <p className="text-sm text-gray-500 font-medium">{t.role}</p>
-            </div>
+
+            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">“{t.quote}”</p>
           </div>
         ))}
       </div>
