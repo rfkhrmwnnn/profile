@@ -4,9 +4,9 @@ import { useState } from "react";
 import FadeInSection from "../../components/FadeInSection";
 
 const channels = [
-  { label: "Email", value: "rifki.dev@mail.com" },
-  { label: "WhatsApp", value: "+62 812 0000 0000" },
-  { label: "Domisili", value: "Indonesia" },
+  { label: "Email", value: "owner@rkfhrmwn.com" },
+  { label: "WhatsApp", value: "+62 838 6978 5398" },
+  { label: "Domisili", value: "Jawa Barat,Indonesia" },
 ];
 
 export default function Contact() {
