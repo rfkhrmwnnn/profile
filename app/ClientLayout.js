@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import CursorSpotlight from "../components/CursorSpotlight";
 import PageTransitionOverlay from "../components/PageTransitionOverlay";
 import LoadingIntro from "../components/LoadingIntro";
+import EntryMusicPlayer from "../components/EntryMusicPlayer";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -28,6 +29,7 @@ export default function ClientLayout({ children }) {
       <div className="fixed inset-0 -z-40 bg-[url('/noise.png')] opacity-[0.03] pointer-events-none mix-blend-overlay" />
       
       <Navbar />
+      <EntryMusicPlayer />
       
       <AnimatePresence mode="wait">
         <motion.main
