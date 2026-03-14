@@ -8,7 +8,7 @@ const spotifyOptions = [
     id: "pop",
     label: "Pop",
     description: "Pop Hits Indonesia",
-    embedPath: "playlist/37i9dQZF1DX4o1oenSJRJd",
+    embedPath: "playlist/37i9dQZF1E4wl1mO959ZpH",
   },
   {
     id: "dangdut",
