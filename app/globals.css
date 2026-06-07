@@ -103,3 +103,18 @@
   pointer-events: none;
   z-index: -1;
 }
+
+@media print {
+  html,
+  body {
+    background: white !important;
+    color: #111827 !important;
+  }
+
+  nav,
+  footer,
+  aside,
+  .print\:hidden {
+    display: none !important;
+  }
+}

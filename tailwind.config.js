@@ -5,31 +5,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "#030014", // Deeper, more premium dark
-        surface: "#0F172A", // Slate 900
-        "surface-light": "#1E293B", // Slate 800
+        background: "#030014",
+        surface: "#0F172A",
+        "surface-light": "#1E293B",
         primary: {
-          DEFAULT: "#6366f1", // Indigo 500 - More modern/premium than standard blue
-          dark: "#4338ca", // Indigo 700
-          light: "#818cf8", // Indigo 400
+          DEFAULT: "#6366f1",
+          dark: "#4338ca",
+          light: "#818cf8",
           glow: "rgba(99, 102, 241, 0.5)",
         },
         secondary: {
-          DEFAULT: "#ec4899", // Pink 500 - Vibrant contrast
+          DEFAULT: "#ec4899",
           dark: "#db2777",
           light: "#f472b6",
           glow: "rgba(236, 72, 153, 0.5)",
         },
         accent: {
-          DEFAULT: "#10b981", // Emerald
+          DEFAULT: "#10b981",
           glow: "rgba(16, 185, 129, 0.5)",
         },
         glass: "rgba(255, 255, 255, 0.05)",
         "glass-border": "rgba(255, 255, 255, 0.1)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        heading: ["var(--font-outfit)", "sans-serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        heading: ["Outfit", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       animation: {
         "spin-slow": "spin 12s linear infinite",

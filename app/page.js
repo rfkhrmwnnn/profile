@@ -1,6 +1,7 @@
 import HeroSection from "../components/HeroSection";
 import Testimonials from "../components/Testimonials.jsx";
 import SkillsAndCerts from "../components/SkillsAndCerts";
+import PortfolioShowcase from "../components/PortfolioShowcase";
 import FadeInSection from "../components/FadeInSection";
 
 export const metadata = {
@@ -10,11 +11,13 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className="space-y-24">
-      {/* Hero Section Parallax */}
+    <main className="space-y-4 sm:space-y-8 pb-8 sm:pb-12">
       <HeroSection />
 
-      {/* Testimoni & Skills */}
+      <FadeInSection>
+        <PortfolioShowcase />
+      </FadeInSection>
+
       <FadeInSection>
         <Testimonials />
       </FadeInSection>
