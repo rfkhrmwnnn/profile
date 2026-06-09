@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = env("DATABASE_PROVIDER")
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  CASHIER
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  QRIS
+  EWALLET
+  TRANSFER
+}
+
+model Tenant {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  tier        String   @default("FREE")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  users       User[]
+  products    Product[]
+  customers   Customer[]
+  suppliers   Supplier[]
+  sales       Sale[]
+  inventory   Inventory[]
+  aiForecasts AiForecast[]
+}
+
+model User {
+  id         String   @id @default(cuid())
+  tenantId   String
+  name       String
+  email      String   @unique
+  password   String
+  role       Role
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  tenant     Tenant   @relation(fields: [tenantId], references: [id])
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  tenantId        String
+  sku             String
+  barcode         String?  @unique
+  name            String
+  imageUrl        String?
+  baseUnit        String
+  minStock        Int      @default(0)
+  sellingPrice    Decimal  @db.Decimal(12, 2)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  tenant          Tenant   @relation(fields: [tenantId], references: [id])
+  inventory       Inventory[]
+  saleItems       SaleItem[]
+  unitConversions UnitConversion[]
+
+  @@unique([tenantId, sku])
+}
+
+model UnitConversion {
+  id         String   @id @default(cuid())
+  productId  String
+  fromUnit   String
+  toUnit     String
+  multiplier Decimal  @db.Decimal(12, 4)
+  product    Product  @relation(fields: [productId], references: [id])
+}
+
+model Inventory {
+  id        String   @id @default(cuid())
+  tenantId  String
+  productId String
+  qty       Decimal  @db.Decimal(12, 3)
+  unit      String
+  updatedAt DateTime @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@unique([tenantId, productId, unit])
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  tenantId    String
+  name        String
+  phone       String?
+  email       String?
+  loyaltyPts  Int       @default(0)
+  receivables Receivable[]
+  tenant      Tenant    @relation(fields: [tenantId], references: [id])
+}
+
+model Supplier {
+  id         String   @id @default(cuid())
+  tenantId   String
+  name       String
+  leadTime   Int      @default(3)
+  phone      String?
+  payables   Payable[]
+  tenant     Tenant   @relation(fields: [tenantId], references: [id])
+}
+
+model Sale {
+  id          String          @id @default(cuid())
+  tenantId    String
+  cashierId   String
+  customerId  String?
+  total       Decimal         @db.Decimal(12, 2)
+  discount    Decimal         @db.Decimal(12, 2)
+  paidAt      DateTime        @default(now())
+  isOffline   Boolean         @default(false)
+  items       SaleItem[]
+  payments    SalePayment[]
+  tenant      Tenant          @relation(fields: [tenantId], references: [id])
+}
+
+model SaleItem {
+  id          String   @id @default(cuid())
+  saleId      String
+  productId   String
+  qty         Decimal  @db.Decimal(12, 3)
+  unitPrice   Decimal  @db.Decimal(12, 2)
+  discount    Decimal  @db.Decimal(12, 2)
+  subtotal    Decimal  @db.Decimal(12, 2)
+  sale        Sale     @relation(fields: [saleId], references: [id])
+  product     Product  @relation(fields: [productId], references: [id])
+}
+
+model SalePayment {
+  id       String        @id @default(cuid())
+  saleId   String
+  method   PaymentMethod
+  amount   Decimal       @db.Decimal(12, 2)
+  sale     Sale          @relation(fields: [saleId], references: [id])
+}
+
+model Receivable {
+  id          String   @id @default(cuid())
+  tenantId    String
+  customerId  String
+  amount      Decimal  @db.Decimal(12, 2)
+  dueDate     DateTime
+  status      String   @default("UNPAID")
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  customer    Customer @relation(fields: [customerId], references: [id])
+}
+
+model Payable {
+  id          String   @id @default(cuid())
+  tenantId    String
+  supplierId  String
+  amount      Decimal  @db.Decimal(12, 2)
+  dueDate     DateTime
+  status      String   @default("UNPAID")
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  supplier    Supplier @relation(fields: [supplierId], references: [id])
+}
+
+model AiForecast {
+  id                String   @id @default(cuid())
+  tenantId          String
+  productId         String
+  movingAvgDaily    Decimal  @db.Decimal(12, 3)
+  estimatedStockout DateTime
+  reorderQty        Decimal  @db.Decimal(12, 3)
+  note              String
+  createdAt         DateTime @default(now())
+  tenant            Tenant   @relation(fields: [tenantId], references: [id])
+}

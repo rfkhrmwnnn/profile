@@ -50,7 +50,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed"
         >
-          Saya membantu brand dan bisnis membangun website, aplikasi, dashboard, dan automation workflow dengan tampilan modern, performa cepat, serta pengalaman responsif di semua perangkat.
+          Saya membantu bisnis mengubah ide menjadi aplikasi web profesional dengan pengalaman pengguna premium dan layout responsif di semua perangkat.
         </motion.p>
 
         <motion.div
@@ -85,10 +85,10 @@ export default function HeroSection() {
             Lihat Project
           </Link>
           <Link
-            href="/cv"
+            href="/contact"
             className="px-7 py-3.5 rounded-xl bg-surface-light border border-white/10 hover:bg-surface text-gray-200 font-medium transition-all hover:-translate-y-1 w-full sm:w-auto text-center"
           >
-            Lihat CV
+            Konsultasi Gratis
           </Link>
         </motion.div>
       </div>
