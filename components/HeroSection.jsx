@@ -29,9 +29,9 @@ export default function HeroSection() {
           </span>
 
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight text-white mb-4 sm:mb-6 leading-[1.1]">
-            Build Product Digital
+            Portfolio Premium untuk
             <br />
-            <span className="text-gradient-premium">Modern, Cepat, dan Elegan</span>
+            <span className="text-gradient-premium">Developer & Automation</span>
           </h1>
         </motion.div>
 
@@ -52,6 +52,24 @@ export default function HeroSection() {
         >
           Saya membantu bisnis mengubah ide menjadi aplikasi web profesional dengan pengalaman pengguna premium dan layout responsif di semua perangkat.
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.55, ease: "easeOut" }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl mt-4"
+        >
+          {[
+            ["35+", "Project selesai"],
+            ["4+", "Tahun eksplorasi"],
+            ["100%", "Responsif design"],
+          ].map(([value, label]) => (
+            <div key={label} className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur-md">
+              <p className="text-2xl font-black text-white">{value}</p>
+              <p className="text-sm text-gray-400">{label}</p>
+            </div>
+          ))}
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

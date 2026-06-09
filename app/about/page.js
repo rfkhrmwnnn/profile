@@ -92,12 +92,20 @@ export default function About() {
               </div>
 
               <div className="mt-8">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg shadow-primary/20 hover:brightness-110 transition"
-                >
-                  Diskusikan Proyek Anda
-                </Link>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link
+                    href="/cv"
+                    className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg shadow-primary/20 hover:brightness-110 transition"
+                  >
+                    Lihat CV Pribadi
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-xl border border-white/10 bg-white/5 text-white font-semibold hover:bg-white/10 transition"
+                  >
+                    Diskusikan Proyek
+                  </Link>
+                </div>
               </div>
             </article>
           </div>
