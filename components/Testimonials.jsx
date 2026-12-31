@@ -1,15 +1,18 @@
+import Image from "next/image";
 export default function Testimonials() {
   const testimonials = [
     {
       name: "Andi Setiawan",
       role: "CEO PT Digital Nusantara",
-      quote: "Rifki membangun sistem e-commerce kami dengan cepat dan hasilnya luar biasa!",
+      quote:
+        "Rifki membangun sistem e-commerce kami dengan cepat dan hasilnya luar biasa!",
       avatar: "https://i.pravatar.cc/100?img=11",
     },
     {
       name: "Sinta Dewi",
       role: "HR Manager",
-      quote: "Aplikasi absensi buatan Rifki sangat mempermudah manajemen kehadiran tim kami.",
+      quote:
+        "Aplikasi absensi buatan Rifki sangat mempermudah manajemen kehadiran tim kami.",
       avatar: "https://i.pravatar.cc/100?img=32",
     },
     {
@@ -23,9 +26,12 @@ export default function Testimonials() {
   return (
     <section className="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto relative z-10">
       <div className="text-center mb-10 sm:mb-14">
-        <h2 className="text-3xl md:text-5xl font-bold text-white">Kepercayaan dari Klien</h2>
+        <h2 className="text-3xl md:text-5xl font-bold text-white">
+          Kepercayaan dari Klien
+        </h2>
         <p className="text-gray-400 mt-3 max-w-2xl mx-auto">
-          Hasil kerja yang fokus pada kualitas teknis, desain profesional, dan pengalaman pengguna yang nyaman di semua device.
+          Hasil kerja yang fokus pada kualitas teknis, desain profesional, dan
+          pengalaman pengguna yang nyaman di semua device.
         </p>
       </div>
 
@@ -36,14 +42,24 @@ export default function Testimonials() {
             className="glass-premium p-6 rounded-3xl flex flex-col group hover:-translate-y-1.5 transition-transform duration-500 border border-white/10"
           >
             <div className="flex items-center gap-4 mb-4">
-              <img src={t.avatar} alt={t.name} className="w-14 h-14 rounded-2xl border border-white/20 object-cover" />
+              <Image
+                width={56}
+                height={56}
+                src={t.avatar}
+                alt={t.name}
+                className="w-14 h-14 rounded-2xl border border-white/20 object-cover"
+              />
               <div>
-                <h4 className="font-bold text-white group-hover:text-primary-light transition-colors">{t.name}</h4>
+                <h4 className="font-bold text-white group-hover:text-primary-light transition-colors">
+                  {t.name}
+                </h4>
                 <p className="text-xs sm:text-sm text-gray-500">{t.role}</p>
               </div>
             </div>
 
-            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">“{t.quote}”</p>
+            <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+              “{t.quote}”
+            </p>
           </div>
         ))}
       </div>
