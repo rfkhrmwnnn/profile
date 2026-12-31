@@ -1,33 +1,25 @@
 "use client";
-import { useState, useEffect } from "react";
-import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
+import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState("light");
-
-  useEffect(() => {
-    const saved = localStorage.getItem("theme") || "light";
-    setTheme(saved);
-    document.documentElement.classList.toggle("dark", saved === "dark");
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    document.documentElement.classList.toggle("dark", newTheme === "dark");
-    localStorage.setItem("theme", newTheme);
-  };
-
+  function toggle() {
+    const root = document.documentElement;
+    const dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {}
+  }
   return (
     <button
-      onClick={toggleTheme}
-      className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:scale-110 transition"
+      className="icon theme"
+      aria-label="Ganti tema terang atau gelap"
+      onClick={toggle}
     >
-      {theme === "light" ? (
-        <MoonIcon className="w-5 h-5 text-gray-800" />
-      ) : (
-        <SunIcon className="w-5 h-5 text-yellow-400" />
-      )}
+      <MoonIcon />
+      <SunIcon />
     </button>
   );
-    }
+}

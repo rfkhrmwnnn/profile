@@ -3,13 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
-export default function TypingText() {
-  const roles = [
-    "Full Stack Developer",
-    "Operator",
-    "UI/UX Enthusiast",
-  ];
+const roles = ["Full Stack Developer", "Operator", "UI/UX Enthusiast"];
 
+export default function TypingText() {
   const [current, setCurrent] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -20,7 +16,9 @@ export default function TypingText() {
 
     const handleTyping = setTimeout(() => {
       setDisplayText((prev) =>
-        isDeleting ? text.substring(0, prev.length - 1) : text.substring(0, prev.length + 1)
+        isDeleting
+          ? text.substring(0, prev.length - 1)
+          : text.substring(0, prev.length + 1),
       );
 
       if (!isDeleting && displayText === text) {
